@@ -130,7 +130,7 @@
     contain: layout paint size;   /* izolează repaosul */
   }
 
-  /* Decoruri Halloween animate — vezi sectiunea posterului din app/page.tsx.
+  /* Decoruri de iarna animate — vezi sectiunea bannerului din app/page.tsx.
      Amplitudine mare intentionat, ca miscarea sa fie vizibila clar, nu doar un tremur subtil. */
   @keyframes drift-y {
     0%, 100% { transform: translate(0, 0) rotate(0deg); }
@@ -148,7 +148,15 @@
     0%, 100% { opacity: 0.25; transform: scale(0.9); }
     50% { opacity: 0.8; transform: scale(1.1); }
   }
+  /* Ninsoare continua — fulgi mici care cad de sus pana jos, cu usor balans lateral (--drift). */
+  @keyframes snow-fall {
+    0% { transform: translateY(-20px) translateX(0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(640px) translateX(var(--drift, 24px)); opacity: 0; }
+  }
   .animate-drift-y { animation: drift-y 6s ease-in-out infinite; }
   .animate-drift-x { animation: drift-x 7s ease-in-out infinite; }
   .animate-twinkle { animation: twinkle 3s ease-in-out infinite; }
+  .animate-snow-fall { animation: snow-fall linear infinite; }
 }

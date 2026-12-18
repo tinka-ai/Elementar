@@ -20,6 +20,7 @@ const SNOWFLAKE_COLORS = ["text-sky-200/60", "text-white/55", "text-blue-200/50"
 const PINETREE_COLORS = ["text-emerald-400/55", "text-green-400/50", "text-teal-300/50", "text-emerald-300/45"]
 const STAR_COLORS = ["text-amber-200/70", "text-yellow-200/65", "text-white/60", "text-sky-100/55"]
 const SNOWMAN_COLORS = ["text-white/35", "text-slate-100/30", "text-sky-100/28"]
+const GIFT_COLORS = ["text-red-400/60", "text-rose-500/55", "text-red-500/50", "text-amber-300/60", "text-yellow-400/55", "text-amber-400/50"]
 const SIZES = ["h-3 w-3", "h-4 w-4", "h-5 w-5", "h-6 w-6", "h-7 w-7", "h-8 w-8", "h-10 w-10", "h-12 w-12", "h-14 w-14"]
 const ANIMS = ["animate-drift-y", "animate-drift-x"]
 
@@ -56,7 +57,23 @@ const WINTER_DECOR = [
   ...genDecor(WinterPineTree, 10, PINETREE_COLORS, 100),
   ...genDecor(WinterStar, 14, STAR_COLORS, 200),
   ...genDecor(WinterSnowman, 6, SNOWMAN_COLORS, 300),
+  ...genDecor(WinterGift, 10, GIFT_COLORS, 500),
 ]
+
+/* ————— Ninsoare continua — fulgi mici care cad de sus in jos, doar desktop ————— */
+function genSnow(count: number, seedOffset: number) {
+  return Array.from({ length: count }, (_, i) => {
+    const n = seedOffset + i
+    const left = (seeded(n * 5 + 1) * 100).toFixed(1) + "%"
+    const duration = (seeded(n * 5 + 2) * 7 + 6).toFixed(1) + "s"
+    const delay = (seeded(n * 5 + 3) * 10).toFixed(1) + "s"
+    const drift = ((seeded(n * 5 + 4) - 0.5) * 70).toFixed(0) + "px"
+    const size = seeded(n * 5 + 5) > 0.5 ? "h-1.5 w-1.5" : "h-1 w-1"
+    const opacity = (seeded(n * 5 + 1.3) * 0.4 + 0.4).toFixed(2)
+    return { left, duration, delay, drift, size, opacity }
+  })
+}
+const SNOW_PARTICLES = genSnow(42, 900)
 
 export default function Page() {
   const { t } = useLanguage()
@@ -122,6 +139,22 @@ export default function Page() {
               key={i}
               className={`absolute ${d.size} ${d.color} ${d.anim}`}
               style={{ ...d.pos, animationDuration: d.duration, animationDelay: d.delay }}
+            />
+          ))}
+
+          {SNOW_PARTICLES.map((s, i) => (
+            <span
+              key={i}
+              className={`absolute top-[-5%] rounded-full bg-white animate-snow-fall ${s.size}`}
+              style={
+                {
+                  left: s.left,
+                  opacity: s.opacity,
+                  animationDuration: s.duration,
+                  animationDelay: s.delay,
+                  "--drift": s.drift,
+                } as React.CSSProperties
+              }
             />
           ))}
         </div>
@@ -596,12 +629,24 @@ function PricingCard({
 /* ————— Decoruri de iarna, stil line-art (doar desktop, vezi sectiunea bannerului) ————— */
 
 function WinterSnowflake({ className, style }: { className?: string; style?: React.CSSProperties }) {
+  const arm =
+    "M12 12 L12 2.3 M12 8.2 L10.2 6.9 M12 8.2 L13.8 6.9 M12 5.3 L9.6 3.5 M12 5.3 L14.4 3.5 M12 2.3 L10.1 0.6 M12 2.3 L13.9 0.6"
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round" className={className} style={style} aria-hidden="true">
+      {[0, 60, 120, 180, 240, 300].map((deg) => (
+        <path key={deg} d={arm} transform={`rotate(${deg} 12 12)`} />
+      ))}
+    </svg>
+  )
+}
+
+function WinterGift({ className, style }: { className?: string; style?: React.CSSProperties }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" className={className} style={style} aria-hidden="true">
-      <path d="M12 1v22M3.3 6.5l17.4 11M3.3 17.5l17.4-11" />
-      <path d="M12 1l-2 2.2M12 1l2 2.2M12 23l-2-2.2M12 23l2-2.2" />
-      <path d="M3.3 6.5l2.9.4M3.3 6.5l1-2.7M20.7 17.5l-2.9-.4M20.7 17.5l-1 2.7" />
-      <path d="M20.7 6.5l-2.9.4M20.7 6.5l-1-2.7M3.3 17.5l2.9-.4M3.3 17.5l1 2.7" />
+      <rect x="4" y="10.5" width="16" height="10.5" rx="1" />
+      <rect x="3" y="7.3" width="18" height="3.5" rx="1" />
+      <path d="M12 7.3v13.7" />
+      <path d="M12 7.3c-2.6 0-4.6-1.8-3.3-3.6 1-1.4 3.3-.5 3.3 3.6ZM12 7.3c2.6 0 4.6-1.8 3.3-3.6-1-1.4-3.3-.5-3.3 3.6Z" />
     </svg>
   )
 }
