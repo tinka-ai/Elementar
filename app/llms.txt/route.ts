@@ -1,4 +1,8 @@
-# ELEMENTAR — Parc de Știință și Curiozități
+// llms.txt servit prin route handler ca să aibă Content-Type cu charset=utf-8
+// (ca fișier static din /public, browserele afișau diacriticele greșit).
+export const dynamic = "force-static"
+
+const LLMS_TXT = `# ELEMENTAR — Parc de Știință și Curiozități
 
 > ELEMENTAR este un parc interactiv de știință din Chișinău, situat pe Bd. Mircea cel Bătrân 20/1, etajul 3, unde copiii și adolescenții învață prin experimente practice de fizică, chimie, biologie și astronomie. Parcul este dedicat copiilor, familiilor și excursiilor școlare.
 
@@ -70,3 +74,10 @@ Excursii școlare, zile de naștere, baluri de absolvire și evenimente tematice
 - [Activități educative pentru copii în Chișinău](https://elementar.md/activitati-educative-copii-chisinau)
 - [Activități pentru copii în weekend](https://elementar.md/activitati-copii-chisinau-weekend)
 - [Ghiduri educative](https://elementar.md/ghiduri): ghiduri pentru părinți și profesori
+`
+
+export function GET() {
+  return new Response(LLMS_TXT, {
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
+  })
+}
