@@ -12,6 +12,11 @@ const nextConfig = {
   async headers() {
     return [
       {
+        // llms.txt conține diacritice — charset explicit ca să nu fie citit greșit
+        source: "/llms.txt",
+        headers: [{ key: "Content-Type", value: "text/plain; charset=utf-8" }],
+      },
+      {
         source: "/:path*",
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },
