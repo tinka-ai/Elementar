@@ -4,7 +4,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { usePathname } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
-import { Clock, MapPin } from "lucide-react"
+import { Clock } from "lucide-react"
 import NavLink from "@/components/nav-link"
 
 const NAV = [
@@ -153,10 +153,9 @@ export default function SiteHeader() {
   const pathname = usePathname() || "/"
   const headerRef = useRef<HTMLElement>(null)
 
-  // Măsurăm înălțimea reală a header-ului (variază din cauza banner-ului
-  // informativ) și o expunem ca variabilă CSS, ca să putem seta corect
-  // padding-top-ul din <body> (vezi app/layout.tsx), indiferent de câte
-  // rânduri are banner-ul pe ecrane mici.
+  // Măsurăm înălțimea reală a header-ului și o expunem ca variabilă CSS,
+  // ca să putem seta corect padding-top-ul din <body> (vezi app/layout.tsx),
+  // indiferent de câte rânduri are conținutul pe ecrane mici.
   useEffect(() => {
     const el = headerRef.current
     if (!el) return
@@ -207,19 +206,6 @@ const linkCls = (href: string) => {
     willChange: "transform"
   }}
 >
-      {/* Banner informativ — locație nouă */}
-      <div className="w-full bg-gradient-to-r from-pink-500 via-sky-500 to-violet-500">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 py-2">
-          <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-[11px] leading-snug text-white sm:text-xs md:text-sm font-medium">
-            <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>
-              Ne-am mutat într-un loc nou! Te așteptăm la <strong>Mircea cel Bătrân 20/1</strong> —
-              Marea Deschidere pe 24 octombrie, ora 11:00. Pe curând!
-            </span>
-          </p>
-        </div>
-      </div>
-
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
 
         {/* DESKTOP (>= md) */}
