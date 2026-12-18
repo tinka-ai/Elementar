@@ -52,8 +52,8 @@ export default function PoliticaDeConfidentialitatePage() {
               </p>
               <p>
                 Telefon:{" "}
-                <a href="tel:+37379010277" className="text-sky-400 hover:text-sky-300 underline">
-                  +373 79 010 277
+                <a href="tel:+37369830702" className="text-sky-400 hover:text-sky-300 underline">
+                  069 830 702
                 </a>
               </p>
             </div>

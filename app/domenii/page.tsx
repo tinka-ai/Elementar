@@ -22,10 +22,6 @@ const domeniifaqs = [
     a: "La Elementar copiii explorează fizică, chimie, biologie, astronomie, matematică și psihologia percepției, prin exponate interactive și experimente ghidate.",
   },
   {
-    q: "Are Elementar planetariu sau exponate de astronomie?",
-    a: "Da, zona de astronomie include un planetariu interactiv unde vizitatorii pot explora sistemul solar, stelele și galaxiile.",
-  },
-  {
     q: "Sunt experimentele de chimie sigure pentru copii?",
     a: "Da, toate experimentele de chimie sunt sigure și supravegheate de educatori calificați, adaptate vârstei participanților.",
   },
@@ -115,7 +111,7 @@ export default function DomeniiPage() {
               fx={fx}
               icon={<Telescope className="h-10 w-10" />}
               title="Astronomie"
-              description="Călătorește prin cosmos și descoperă misterele universului în planetariul nostru interactiv."
+              description="Călătorește prin cosmos și descoperă misterele universului."
               topics={[
                 "Sistemul solar",
                 "Stelele și galaxiile",
@@ -192,36 +188,6 @@ export default function DomeniiPage() {
                 priority={false}
               />
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* PROGRAME EDUCAȚIONALE */}
-      <section className="py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <SectionTitle title="Programe educaționale pe domenii" />
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            <ProgramCard
-              fx={fx}
-              title="Exploratori Juniori"
-              age="6-10 ani"
-              description="Introducere în toate domeniile științifice prin experimente simple și jocuri educative."
-              duration="45 min"
-            />
-            <ProgramCard
-              fx={fx}
-              title="Cercetători Tineri"
-              age="11-14 ani"
-              description="Aprofundarea conceptelor științifice cu experimente mai complexe și proiecte practice."
-              duration="60 min"
-            />
-            <ProgramCard
-              fx={fx}
-              title="Viitori Oameni de Știință"
-              age="15+ ani"
-              description="Programe avansate cu focus pe metodologia științifică și cercetarea independentă."
-              duration="90 min"
-            />
           </div>
         </div>
       </section>

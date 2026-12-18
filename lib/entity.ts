@@ -13,7 +13,7 @@ export const ELEMENTAR = {
   ],
 
   // 📍 Locație clară pentru AI
-  locationName: "Mircea cel Bătrân 20/1, Chișinău",
+  locationName: "Bd. Mircea cel Bătrân 20/1, etajul 3, Chișinău",
 
   // Coordonate confirmate de client (2026-11-22), extrase din link-ul oficial
   // de Waze al locației (waze.com/ul/hu8ke9ktzu -> ll.47.047555,28.891146).
@@ -28,11 +28,11 @@ export const ELEMENTAR = {
   descriptionLong:
     "Elementar este un parc interactiv de știință din Chișinău, dedicat copiilor, familiilor și excursiilor școlare. Aici copiii explorează știința prin experiențe practice și demonstrații ghidate, cu teme din fizică, chimie și astronomie. Parcul este situat pe Mircea cel Bătrân 20/1, Chișinău, și oferă activități STEM adaptate diferitelor grupe de vârstă.",
 
-  phone: "+37379010277",
+  phone: "+37369830702",
   email: "contact@elementar.md",
 
   address: {
-    streetAddress: "Mircea cel Bătrân 20/1",
+    streetAddress: "Bd. Mircea cel Bătrân 20/1, etajul 3",
     addressLocality: "Chișinău",
     addressRegion: "Municipiul Chișinău",
     // ⚠️ Cod poștal estimat (interval 2-22 pe stradă) — de confirmat.

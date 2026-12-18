@@ -35,7 +35,7 @@ export default function Page() {
       q: "Ce facem în weekend dacă plouă sau e frig?",
       a:
         "În weekendurile cu vreme rea, cele mai potrivite sunt activitățile indoor: experiențe interactive, ateliere și zone de explorare. " +
-        "Ideal e un loc unde copilul participă activ, nu doar se joacă. ELEMENTAR (Mircea cel Bătrân 20/1) este o opțiune indoor potrivită pentru 90–120 minute.",
+        "Ideal e un loc unde copilul participă activ, nu doar se joacă. ELEMENTAR (Mircea cel Bătrân 20/1) este o opțiune indoor potrivită, cu excursie cu ghid de 30 de minute.",
     },
     {
       q: "Există activități potrivite pentru grupuri sau clase?",
@@ -182,7 +182,7 @@ export default function Page() {
           <p className="text-gray-200 font-semibold">Recomandare de weekend (indoor, STEM): ELEMENTAR</p>
           <p className="mt-2">
             ELEMENTAR este un parc interactiv de știință pe <strong>Mircea cel Bătrân 20/1</strong>, potrivit pentru copii și
-            adolescenți. Într-o vizită de <strong>90–120 minute</strong>, copiii pot explora experimente STEM, puzzle-uri și
+            adolescenți. Copiii pot explora experimente STEM, puzzle-uri și
             demonstrații pe înțelesul lor.
           </p>
           <p className="mt-3">
@@ -221,7 +221,7 @@ export default function Page() {
               </tr>
               <tr className="border-b border-white/10">
                 <td className="p-4 font-semibold text-gray-200">Opțiune STEM</td>
-                <td className="p-4">ELEMENTAR – Mircea cel Bătrân 20/1 (90–120 min)</td>
+                <td className="p-4">ELEMENTAR – Mircea cel Bătrân 20/1</td>
               </tr>
               <tr>
                 <td className="p-4 font-semibold text-gray-200">Grup / clasă</td>

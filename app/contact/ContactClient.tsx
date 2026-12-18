@@ -58,7 +58,7 @@ export default function ContactClient() {
                     icon={<MapPin className="h-6 w-6" />}
                     title="Adresa"
                     info="Chișinău, MD"
-                    details="Mircea cel Bătrân 20/1, MD-2044"
+                    details="Bd. Mircea cel Bătrân 20/1, etajul 3, MD-2044"
                   />
                   <ContactInfo
                     fx={fx}
@@ -66,12 +66,14 @@ export default function ContactClient() {
                     title="Telefon"
                     info={
                       <>
-                        <a href="tel:+37379010277" className="hover:text-sky-300 transition-colors">
-                          +373 79 010 277
+                        Detalii și programări:{" "}
+                        <a href="tel:+37369830702" className="hover:text-sky-300 transition-colors">
+                          069 830 702
                         </a>
                         {" · "}
-                        <a href="tel:+37369830702" className="hover:text-sky-300 transition-colors">
-                          +373 69 830 702
+                        Grupuri:{" "}
+                        <a href="tel:+37368817781" className="hover:text-sky-300 transition-colors">
+                          068 817 781
                         </a>
                       </>
                     }
@@ -150,11 +152,11 @@ export default function ContactClient() {
                   variant="outline"
                   className={`w-full h-auto py-4 border-sky-700/60 text-sky-300 hover:bg-sky-500/10 bg-transparent ${fx}`}
                 >
-                  <a href="tel:+37379010277">
+                  <a href="tel:+37369830702">
                     <Phone className="mr-3 h-5 w-5 shrink-0" />
                     <span className="flex flex-col items-start text-left">
-                      <span className="font-semibold">Sună-ne</span>
-                      <span className="text-xs font-normal text-gray-400">+373 79 010 277</span>
+                      <span className="font-semibold">Detalii și programări</span>
+                      <span className="text-xs font-normal text-gray-400">069 830 702</span>
                     </span>
                   </a>
                 </Button>
@@ -164,11 +166,11 @@ export default function ContactClient() {
                   variant="outline"
                   className={`w-full h-auto py-4 border-sky-700/60 text-sky-300 hover:bg-sky-500/10 bg-transparent ${fx}`}
                 >
-                  <a href="tel:+37369830702">
+                  <a href="tel:+37368817781">
                     <Phone className="mr-3 h-5 w-5 shrink-0" />
                     <span className="flex flex-col items-start text-left">
-                      <span className="font-semibold">Sună-ne</span>
-                      <span className="text-xs font-normal text-gray-400">+373 69 830 702</span>
+                      <span className="font-semibold">Grupuri</span>
+                      <span className="text-xs font-normal text-gray-400">068 817 781</span>
                     </span>
                   </a>
                 </Button>
@@ -240,7 +242,7 @@ export default function ContactClient() {
               Cum ajungi la noi
             </h2>
             <p className="text-lg text-gray-300">
-              Ne găsești la noua adresă din Chișinău, pe Mircea cel Bătrân 20/1.
+              Ne găsești în Chișinău, pe Bd. Mircea cel Bătrân 20/1, etajul 3.
             </p>
           </div>
 
@@ -257,25 +259,8 @@ export default function ContactClient() {
                     {/* TODO: de confirmat disponibilitatea parcării la noua adresă
                         și adăugat aici, odată ce avem informația. */}
                     <p className="text-gray-400 text-sm">
-                      Ne găsești pe Mircea cel Bătrân 20/1, Chișinău. Pentru traseu exact, folosește butoanele
+                      Ne găsești pe Bd. Mircea cel Bătrân 20/1, etajul 3, Chișinău. Pentru traseu exact, folosește butoanele
                       Google Maps / Waze de mai jos.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div className={`p-6 rounded-xl border border-white/10 bg-white/5 ${fx}`}>
-                <div className="flex items-start gap-4">
-                  <div className="grid h-10 w-10 place-items-center rounded-md bg-blue-500/20 text-blue-400">
-                    <Users className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-gray-300 mb-2">Transport public</h3>
-                    {/* TODO: de confirmat rutele/stația cea mai apropiată pentru
-                        noua adresă (Mircea cel Bătrân 20/1) și completat aici. */}
-                    <p className="text-gray-400 text-sm">
-                      Detaliile despre transportul public către noua locație urmează să fie publicate — revino
-                      curând sau sună-ne pentru indicații.
                     </p>
                   </div>
                 </div>

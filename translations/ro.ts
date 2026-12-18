@@ -86,12 +86,12 @@ export const ro = {
       },
       duration: {
         question: "Cât durează o vizită?",
-        answer: "Între 90 și 120 de minute, în funcție de ritmul de explorare și de atelierele alese.",
+        answer: "Excursia cu ghid durează 30 de minute.",
       },
       booking: {
         question: "Este nevoie de rezervare?",
         answer:
-          "Recomandăm rezervarea online, mai ales pentru weekend și grupuri. Școlile primesc prioritate cu programare.",
+          "Excursiile cu ghidul de sâmbătă și duminică se fac cu rezervare din timp, la telefon: 069 830 702. Fără programare, excursia se face doar dacă este ghid liber. Pentru grupuri: 068 817 781.",
       },
     },
   },
@@ -107,8 +107,8 @@ export const ro = {
   },
   footer: {
     contact: "Contact",
-    address: "Chișinău MD — Mircea cel Bătrân 20/1, MD-2044",
-    phone: "+373 79 010 277",
+    address: "Chișinău MD — Bd. Mircea cel Bătrân 20/1, etajul 3, MD-2044",
+    phone: "+373 69 830 702",
     email: "contact@elementar.md",
     copyright: "© {year} ELEMENTAR — Parc de Știință și Curiozități.",
     poweredBy: "powered by TINKA AI",

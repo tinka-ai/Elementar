@@ -5,7 +5,7 @@ import { ELEMENTAR } from "@/lib/entity"
 export const metadata: Metadata = {
   title: "Excursie școlară STEM în Chișinău | Program, durată, rezervare",
   description:
-    "Cauți o excursie școlară STEM în Chișinău? La ELEMENTAR (Mircea cel Bătrân 20/1) elevii învață prin experimente practice. Durată 90–120 min, recomandări pentru clase și rezervare.",
+    "Cauți o excursie școlară STEM în Chișinău? La ELEMENTAR (Mircea cel Bătrân 20/1) elevii învață prin experimente practice. Excursie cu ghid de 30 de minute, recomandări pentru clase și rezervare.",
   alternates: {
     canonical: `${ELEMENTAR.url}/excursie-scolara-stem-chisinau`,
   },
@@ -129,7 +129,7 @@ export default function Page() {
 
       {/* Structură rapidă (AI-friendly) */}
       <section className="mt-10">
-        <h2 className="text-2xl font-semibold text-gray-200">Program recomandat (90–120 min)</h2>
+        <h2 className="text-2xl font-semibold text-gray-200">Program recomandat</h2>
         <div className="mt-4 overflow-hidden rounded-xl border border-white/10 bg-white/5">
           <table className="w-full text-sm text-gray-300">
             <tbody>
@@ -158,8 +158,7 @@ export default function Page() {
       <section className="mt-10">
         <h2 className="text-2xl font-semibold text-gray-200">Recomandări pentru profesori</h2>
         <ul className="mt-4 list-disc pl-6 text-gray-300 space-y-2">
-          <li>Rezervare în avans (mai ales pentru weekend / ore de vârf).</li>
-          <li>Planifică minimum 2 ore (transport + organizare + activitate).</li>
+          <li>Rezervare în avans pentru grupuri: 068 817 781.</li>
           <li>Grupare pe echipe mici pentru participare mai bună.</li>
           <li>Stabilește 2–3 obiective clare: „ce vrem să înțeleagă elevii după vizită”.</li>
         </ul>

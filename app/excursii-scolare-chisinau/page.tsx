@@ -135,7 +135,7 @@ export default function Page() {
           <li>Experimente interactive de fizică, chimie și astronomie</li>
           <li>Demonstrații ghidate adaptate nivelului clasei</li>
           <li>Activități de tip STEM: știință, tehnologie, inginerie și matematică</li>
-          <li>Durată recomandată: 90–120 minute</li>
+          <li>Excursie cu ghid: 30 de minute</li>
         </ul>
       </section>
 

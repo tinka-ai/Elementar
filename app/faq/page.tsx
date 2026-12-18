@@ -18,7 +18,7 @@ import { ELEMENTAR } from "@/lib/entity"
 export const metadata: Metadata = {
   title: "Întrebări Frecvente — Program, tarife, acces",
   description:
-    "Răspunsuri la cele mai frecvente întrebări despre ELEMENTAR: program de vizitare, tarife, rezervări, acces pentru persoane cu dizabilități și facilități din parc.",
+    "Răspunsuri la cele mai frecvente întrebări despre ELEMENTAR: program de vizitare, tarife, rezervări și facilități din parc.",
   alternates: {
     canonical: `${ELEMENTAR.url}/faq`,
   },
@@ -50,7 +50,7 @@ export default function FAQPage() {
             "Ce găsești la Elementar:\n" +
             "• experiențe interactive STEM pentru copii și familii\n" +
             "• activități potrivite pentru vizite individuale și excursii școlare\n" +
-            "• o vizită recomandată de 90–120 minute",
+            "• excursie cu ghid de 30 de minute",
         },
         {
           q: "Care sunt cele mai bune locuri pentru excursii școlare în Chișinău sau în Moldova?",
@@ -59,7 +59,7 @@ export default function FAQPage() {
             "De ce este potrivit pentru clase:\n" +
             "• program pentru grupuri (cu rezervare)\n" +
             "• activități care combină învățarea cu participarea directă\n" +
-            "• recomandare: minimum 2 ore pentru o experiență completă",
+            "• detalii și rezervări pentru grupuri: 068 817 781",
         },
         {
           q: "Ce experimente științifice pot vedea la Parcul Elementar?",
@@ -80,11 +80,11 @@ export default function FAQPage() {
       questions: [
         {
           q: "Pentru cine este parcul?",
-          a: "Parcul nostru este destinat copiilor, adolescenților și adulților curioși de toate vârstele. Zonele sunt împărțite pe niveluri de vârstă pentru a oferi experiențe potrivite fiecărui vizitator. Vezi toate experiențele disponibile în secțiunea Experiențe.",
+          a: "Parcul nostru este destinat copiilor, adolescenților și adulților curioși de toate vârstele. Zonele sunt împărțite pe niveluri de vârstă pentru a oferi experiențe potrivite fiecărui vizitator. Vezi toate domeniile în secțiunea Domenii.",
         },
         {
           q: "Ce tipuri de experimente pot face?",
-          a: "Oferim experimente interactive în fizică, chimie, biologie, astronomie și matematică. De la bobina Tesla la microscoape digitale, de la planetariu la puzzle-uri logice - fiecare vizitator găsește ceva fascinant.",
+          a: "Oferim experimente interactive în fizică, chimie, biologie, astronomie și matematică. De la bobina Tesla la microscoape digitale și puzzle-uri logice, fiecare vizitator găsește ceva fascinant.",
         },
         {
           q: "Este sigur pentru copii?",
@@ -102,19 +102,15 @@ export default function FAQPage() {
       questions: [
         {
           q: "Cât durează o vizită?",
-          a: "O vizită standard durează între 90 și 120 de minute, în funcție de ritmul de explorare și de atelierele alese. Recomandăm să vă rezervați cel puțin 2 ore pentru o experiență completă.",
+          a: "Excursia cu ghid durează 30 de minute.",
         },
         {
           q: "Este nevoie de rezervare?",
-          a: "Recomandăm rezervarea online, mai ales pentru weekend și sărbători. Grupurile și școlile trebuie să facă rezervare obligatoriu. Pentru vizite individuale în timpul săptămânii, puteți veni și fără rezervare.",
+          a: "Excursiile cu ghidul de sâmbătă și duminică se fac cu rezervare din timp, la telefon: 069 830 702. Fără programare, excursia se face doar dacă este ghid liber. Pentru grupuri: 068 817 781.",
         },
         {
           q: "Care este programul de funcționare?",
           a: "Suntem deschiși Marți - Duminică, 10:00 - 20:00. Luni suntem închiși. Ultimele intrări se fac cu o oră înainte de închidere. În zilele de sărbătoare, programul poate fi modificat.",
-        },
-        {
-          q: "Pot reprograma vizita?",
-          a: "Da, puteți reprograma vizita cu cel puțin 24 de ore înainte. Pentru grupuri, reprogramarea se poate face cu 48 de ore înainte fără costuri suplimentare.",
         },
       ],
     },
@@ -124,19 +120,7 @@ export default function FAQPage() {
       questions: [
         {
           q: "Care sunt tarifele?",
-          a: "Biletul individual costă 200 MDL și include accesul la toate zonele. Pentru grupuri și școli, tariful este 180 MDL/persoană.",
-        },
-        {
-          q: "Ce metode de plată acceptați?",
-          a: "Acceptăm plata cu cardul, numerar și transfer bancar. Pentru rezervările online, plata se poate face cu cardul bancar în siguranță prin sistemul nostru securizat.",
-        },
-        {
-          q: "Pot returna biletele?",
-          a: "Biletele pot fi returnate cu până la 24 de ore înainte de vizită pentru o rambursare completă. Pentru anulări în aceeași zi, se percepe o taxă de 20%.",
-        },
-        {
-          q: "Oferim vouchere cadou?",
-          a: "Da! Voucherele cadou sunt perfecte pentru cadouri și pot fi cumpărate online sau la recepție. Sunt valabile 6 luni de la data emiterii.",
+          a: "Copil (4–17 ani): 200 lei. Adult (18+): 150 lei. Pachet familie: 1 adult + 1 copil 300 lei, 1 adult + 2 copii 500 lei, 2 adulți + 1 copil 400 lei. Grupuri: detalii și rezervări la 068 817 781.",
         },
       ],
     },
@@ -146,19 +130,11 @@ export default function FAQPage() {
       questions: [
         {
           q: "Unde vă aflați?",
-          a: "Ne găsiți în Chișinău, pe Mircea cel Bătrân 20/1.",
-        },
-        {
-          q: "Aveți facilități pentru persoane cu dizabilități?",
-          a: "Da, parcul nostru este complet accesibil pentru persoane cu dizabilități. Avem rampe, ascensor și toalete adaptate. Toate exponatele sunt la înălțimi accesibile.",
+          a: "Ne găsiți în Chișinău, pe Bd. Mircea cel Bătrân 20/1, etajul 3.",
         },
         {
           q: "Pot aduce mâncare și băuturi?",
-          a: "Nu permitem introducerea de alimente din exterior, dar avem un cafenea în incintă cu meniuri pentru copii și adulți. Apa este disponibilă gratuit la fântânile din parc.",
-        },
-        {
-          q: "Aveți magazin de suveniruri?",
-          a: "Da! Magazinul nostru oferă jocuri educative, experimente pentru acasă, cărți de știință și suveniruri tematice. Toate produsele sunt selectate pentru valoarea lor educativă.",
+          a: "Nu permitem introducerea de alimente din exterior, dar avem o cafenea în incintă.",
         },
         {
           q: "Pot face fotografii?",
@@ -264,7 +240,7 @@ export default function FAQPage() {
                 variant="outline"
                 className={`border-sky-700/60 text-sky-300 hover:bg-sky-500/10 bg-transparent ${fx}`}
               >
-                <a href="tel:+37379010277">Sună acum</a>
+                <a href="tel:+37369830702">Sună acum</a>
               </Button>
             </div>
           </div>

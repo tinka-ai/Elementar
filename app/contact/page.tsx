@@ -5,7 +5,7 @@ import ContactClient from "./ContactClient"
 export const metadata: Metadata = {
   title: "Contact — Program, adresă și telefon",
   description:
-    "Contactează ELEMENTAR: Mircea cel Bătrân 20/1, Chișinău. Telefon +373 79 010 277, program Marți-Duminică 10:00-20:00 (Luni închis). Fără formular — scrii sau suni direct.",
+    "Contactează ELEMENTAR: Bd. Mircea cel Bătrân 20/1, etajul 3, Chișinău. Telefon 069 830 702, program Marți-Duminică 10:00-20:00 (Luni închis). Fără formular — scrii sau suni direct.",
   alternates: {
     canonical: `${ELEMENTAR.url}/contact`,
   },

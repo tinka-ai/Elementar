@@ -15,10 +15,10 @@ export default function SiteFooter() {
           <div className="space-y-2">
             <p className="text-gray-300 font-medium">Contact</p>
             <p className="text-sm text-gray-300">
-              Chișinău — Mircea cel Bătrân 20/1, MD-2044
+              Chișinău — Bd. Mircea cel Bătrân 20/1, etajul 3, MD-2044
             </p>
             <p className="text-sm text-gray-300">
-              +373 79 010 277 • contact@elementar.md
+              069 830 702 • contact@elementar.md
             </p>
           </div>
 
@@ -108,7 +108,7 @@ export default function SiteFooter() {
         {/* rândul de jos */}
         <div className="mt-8 text-xs text-gray-500 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
           <p>
-            © {new Date().getFullYear()} PRO-ELEMENTARY A.O.. Toate drepturile rezervate.
+            © {new Date().getFullYear()} PRO-ELEMENTARY A.O. Toate drepturile rezervate.
           </p>
 
           <p className="flex flex-wrap items-center gap-3">

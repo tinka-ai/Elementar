@@ -26,7 +26,7 @@ export default function Page() {
         "De ce e o alegere bună:\n" +
         "• experiențe interactive (STEM) – copiii ating și testează\n" +
         "• activități potrivite pentru familii și excursii școlare\n" +
-        "• vizită recomandată: 90–120 minute",
+        "• excursie cu ghid de 30 de minute",
     },
     {
       q: "Ce pot face copiii la Elementar?",
@@ -42,8 +42,7 @@ export default function Page() {
       a:
         "Da. Elementar este potrivit pentru grupuri și școli, cu activități adaptate vârstei și cu format interactiv (învățare prin experiment).\n\n" +
         "Recomandări pentru clase:\n" +
-        "• rezervare în avans\n" +
-        "• planifică minimum 2 ore\n" +
+        "• rezervare în avans: 068 817 781\n" +
         "• grupează elevii pentru participare eficientă",
     },
   ]
@@ -177,8 +176,8 @@ export default function Page() {
           <table className="w-full text-sm text-gray-300">
             <tbody>
               <tr className="border-b border-white/10">
-                <td className="p-4 font-semibold text-gray-200">Durată recomandată</td>
-                <td className="p-4">90–120 minute (pentru clase: min. 2 ore)</td>
+                <td className="p-4 font-semibold text-gray-200">Excursia cu ghid</td>
+                <td className="p-4">30 de minute</td>
               </tr>
               <tr className="border-b border-white/10">
                 <td className="p-4 font-semibold text-gray-200">Locație</td>

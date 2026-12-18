@@ -274,17 +274,6 @@ export default function Page() {
               <SectionKicker>{t("values.kicker")}</SectionKicker>
               <h2 className="text-3xl sm:text-4xl font-bold text-gray-300">{t("values.title")}</h2>
               <p className="text-gray-300">{t("values.description")}</p>
-              <div className="flex items-center gap-6">
-                <Donut value={79} label={t("values.stats.growth")} />
-                <div>
-                  <p className="text-4xl font-extrabold text-gray-300">370+</p>
-                  <p className="text-sm text-gray-400">{t("values.stats.hours")}</p>
-                </div>
-                <div>
-                  <p className="text-4xl font-extrabold text-gray-300">239+</p>
-                  <p className="text-sm text-gray-400">{t("values.stats.experiments")}</p>
-                </div>
-              </div>
             </div>
             <div>
               <Image
@@ -317,8 +306,6 @@ export default function Page() {
               <SectionKicker>{t("skills.kicker")}</SectionKicker>
               <h2 className="text-3xl sm:text-4xl font-bold text-gray-300">{t("skills.title")}</h2>
               <p className="text-gray-300">{t("skills.description")}</p>
-              <Progress label={t("skills.progress.understanding")} value={75} />
-              <Progress label={t("skills.progress.application")} value={86} />
             </div>
           </div>
         </section>
@@ -330,9 +317,15 @@ export default function Page() {
               Tarife de acces – Parcul de Științe „Elementar”
             </h2>
             <p className="mt-4 text-gray-300">
-              Excursii din oră în oră: Marți - Duminică, între{" "}
+              Program: Marți - Duminică, între{" "}
               <span className="font-semibold text-gray-200">10:00</span> și{" "}
-              <span className="font-semibold text-gray-200">20:00</span> (ultima la 19:00). Luni: închis.
+              <span className="font-semibold text-gray-200">20:00</span> (ultimele intrări la 19:00). Luni: închis.
+            </p>
+            <p className="mt-3 text-gray-300">
+              Excursia în timpul săptămânii este inclusă în prețul biletului. Excursii cu ghidul sâmbătă și duminică:{" "}
+              <span className="font-semibold text-gray-200">100 lei</span>, cu rezervare din timp la{" "}
+              <a href="tel:+37369830702" className="text-sky-400 hover:text-sky-300 font-semibold">069 830 702</a>. Fără
+              programare, excursia se face doar dacă este ghid liber. Excursia cu ghid durează 30 de minute.
             </p>
             <div className="mt-10 grid gap-6 md:grid-cols-3">
               <PricingCard
@@ -342,7 +335,6 @@ export default function Page() {
                 perks={[
                   "Copil (4–17 ani) – 200 lei",
                   "Adult (18+) – 150 lei",
-                  "Excursia cu ghid este inclusă pentru copii",
                 ]}
               />
               <PricingCard
@@ -355,18 +347,18 @@ export default function Page() {
                   "1 adult + 1 copil – 300 lei",
                   "1 adult + 2 copii – 500 lei",
                   "2 adulți + 1 copil – 400 lei",
-                  "Acces complet + ghidaj inclus",
                 ]}
               />
               <PricingCard
                 fx={fx}
-                title="Pachet Prieteni (12–17 ani)"
-                price="150 lei / persoană"
+                title="Grupuri"
+                price=""
                 perks={[
-                  "Grup minim 3 persoane",
-                  "450 lei pentru 3 persoane",
-                  "Achitat pe același bon",
-                  "Acces complet",
+                  "Excursii școlare",
+                  "Zi de naștere",
+                  "Bal de absolvire",
+                  "Evenimente tematice",
+                  "Detalii și rezervări: 068 817 781",
                 ]}
               />
             </div>
@@ -392,10 +384,6 @@ export default function Page() {
                 </p>
               </div>
             </div>
-            <p className="mt-6 pt-3 text-center text-sm text-gray-400 border-t border-white/10">
-              Tarifele sunt valabile până la{" "}
-              <span className="font-medium text-gray-300">30 septembrie 2026</span> (inclusiv).
-            </p>
           </div>
         </section>
         {/* FAQ */}
