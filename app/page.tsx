@@ -8,7 +8,7 @@ import { ArrowRight, Eye, FlaskConical, Puzzle, Sparkles, Waves, Link2, BadgeChe
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion"
 import { useLanguage } from "@/components/language-provider"
 
-/* ————— Generare determinista a decorurilor Halloween (~4x mai multe, culori/marimi variate) —————
+/* ————— Generare determinista a decorurilor de iarna (fulgi, braduti, stele, oameni de zapada) —————
    Foloseste o functie pseudo-aleatoare bazata pe index (nu Math.random), ca server si client
    sa randeze exact aceleasi pozitii — altfel React ar arunca eroare de hydration mismatch. */
 function seeded(i: number) {
@@ -16,10 +16,10 @@ function seeded(i: number) {
   return x - Math.floor(x)
 }
 
-const BAT_COLORS = ["text-orange-300/60", "text-purple-300/55", "text-pink-300/50", "text-amber-200/55", "text-sky-200/45", "text-white/45", "text-rose-300/50", "text-violet-300/50"]
-const PUMPKIN_COLORS = ["text-orange-400/60", "text-orange-500/55", "text-amber-400/55", "text-red-400/50", "text-yellow-400/50"]
-const STAR_COLORS = ["text-amber-200/70", "text-orange-200/65", "text-yellow-200/70", "text-white/60", "text-pink-200/55", "text-purple-200/55"]
-const GHOST_COLORS = ["text-purple-100/30", "text-violet-200/28", "text-indigo-100/25", "text-pink-100/25", "text-white/25"]
+const SNOWFLAKE_COLORS = ["text-sky-200/60", "text-white/55", "text-blue-200/50", "text-cyan-200/50", "text-slate-200/45", "text-indigo-100/45"]
+const PINETREE_COLORS = ["text-emerald-400/55", "text-green-400/50", "text-teal-300/50", "text-emerald-300/45"]
+const STAR_COLORS = ["text-amber-200/70", "text-yellow-200/65", "text-white/60", "text-sky-100/55"]
+const SNOWMAN_COLORS = ["text-white/35", "text-slate-100/30", "text-sky-100/28"]
 const SIZES = ["h-3 w-3", "h-4 w-4", "h-5 w-5", "h-6 w-6", "h-7 w-7", "h-8 w-8", "h-10 w-10", "h-12 w-12", "h-14 w-14"]
 const ANIMS = ["animate-drift-y", "animate-drift-x"]
 
@@ -51,12 +51,11 @@ function genDecor(
   })
 }
 
-const HALLOWEEN_DECOR = [
-  ...genDecor(HalloweenBat, 24, BAT_COLORS, 0),
-  ...genDecor(HalloweenPumpkin, 12, PUMPKIN_COLORS, 100),
-  ...genDecor(HalloweenStar, 16, STAR_COLORS, 200),
-  ...genDecor(HalloweenGhost, 8, GHOST_COLORS, 300),
-  ...genDecor(HalloweenSpider, 4, BAT_COLORS, 400),
+const WINTER_DECOR = [
+  ...genDecor(WinterSnowflake, 26, SNOWFLAKE_COLORS, 0),
+  ...genDecor(WinterPineTree, 10, PINETREE_COLORS, 100),
+  ...genDecor(WinterStar, 14, STAR_COLORS, 200),
+  ...genDecor(WinterSnowman, 6, SNOWMAN_COLORS, 300),
 ]
 
 export default function Page() {
@@ -109,18 +108,16 @@ export default function Page() {
           </video>
         </div>
       </section>
-      {/* POSTER — Marea Deschidere 24 octombrie, prioritizat pentru mobil */}
+      {/* BANNER SARBATORI DE IARNA */}
       <section className="relative w-full overflow-hidden bg-black py-6 sm:py-10 border-b border-white/5">
-        {/* Fundal viu de Halloween — doar pe desktop (md+); pe mobil ramane simplu (negru) */}
+        {/* Fundal viu de iarna — doar pe desktop (md+); pe mobil ramane simplu (negru) */}
         <div className="hidden md:block absolute inset-0" aria-hidden="true">
-          <div className="absolute inset-0 bg-gradient-to-br from-orange-950 via-purple-950 to-black" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_25%,rgba(249,115,22,0.35),transparent_42%),radial-gradient(circle_at_85%_15%,rgba(168,85,247,0.4),transparent_40%),radial-gradient(circle_at_50%_95%,rgba(234,88,12,0.3),transparent_50%)]" />
+          <div className="absolute inset-0 bg-gradient-to-br from-indigo-950 via-slate-900 to-black" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_25%,rgba(56,189,248,0.3),transparent_42%),radial-gradient(circle_at_85%_15%,rgba(129,140,248,0.35),transparent_40%),radial-gradient(circle_at_50%_95%,rgba(14,165,233,0.25),transparent_50%)]" />
 
-          <HalloweenMoon className="absolute top-6 right-[12%] h-16 w-16 text-orange-200/50" />
-          <HalloweenSpiderweb className="absolute -top-2 -left-2 h-24 w-24 text-white/20" />
-          <HalloweenSpiderweb className="absolute -top-3 -right-3 h-20 w-20 text-white/15 -scale-x-100" />
+          <WinterMoon className="absolute top-6 right-[12%] h-16 w-16 text-sky-100/40" />
 
-          {HALLOWEEN_DECOR.map((d, i) => (
+          {WINTER_DECOR.map((d, i) => (
             <d.Icon
               key={i}
               className={`absolute ${d.size} ${d.color} ${d.anim}`}
@@ -129,7 +126,7 @@ export default function Page() {
           ))}
         </div>
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 flex flex-col items-center">
-          <OpeningCountdown />
+          <NewYearGreeting />
         </div>
       </section>
       <main>
@@ -392,8 +389,8 @@ export default function Page() {
     </>
   )
 }
-/* ————— Numărătoare inversă — Marea Deschidere, 24 octombrie, ora 11:00 (Chișinău, UTC+3) ————— */
-const OPENING_DATE = "2026-10-24T11:00:00+03:00"
+/* ————— Numărătoare inversă — Anul Nou, 1 ianuarie 2027, ora 00:00 (Chișinău, UTC+2 iarna) ————— */
+const NEW_YEAR_DATE = "2027-01-01T00:00:00+02:00"
 
 function useCountdown(targetIso: string) {
   const [left, setLeft] = useState<{ d: number; h: number; m: number; s: number } | null>(null)
@@ -421,25 +418,26 @@ function useCountdown(targetIso: string) {
   return { left, done }
 }
 
-function OpeningCountdown() {
-  const { left, done } = useCountdown(OPENING_DATE)
+function NewYearGreeting() {
+  const { left, done } = useCountdown(NEW_YEAR_DATE)
 
   if (done) {
     return (
-      <div className="mb-6 w-full max-w-sm sm:max-w-md text-center rounded-2xl border border-orange-400/40 bg-gradient-to-r from-orange-500/20 via-purple-500/20 to-orange-500/20 px-4 py-5 animate-pulse">
-        <p className="text-2xl sm:text-3xl font-extrabold tracking-tight bg-gradient-to-r from-orange-300 via-pink-300 to-purple-300 bg-clip-text text-transparent">
-          🎉 NE-AM REDESCHIS!!! 🎉
+      <div className="mb-6 w-full max-w-sm sm:max-w-md text-center rounded-2xl border border-sky-400/40 bg-gradient-to-r from-sky-500/20 via-indigo-500/20 to-sky-500/20 px-4 py-5 animate-pulse">
+        <p className="text-2xl sm:text-3xl font-extrabold tracking-tight bg-gradient-to-r from-sky-200 via-white to-indigo-200 bg-clip-text text-transparent">
+          ❄️ LA MULȚI ANI 2027! 🎉
         </p>
-        <p className="mt-2 text-sm text-gray-300">Te așteptăm la Mircea cel Bătrân 20/1</p>
+        <p className="mt-2 text-sm text-gray-300">Elementar vă urează un an plin de descoperiri!</p>
       </div>
     )
   }
 
   return (
     <div className="mb-6 w-full max-w-sm sm:max-w-md text-center">
-      <p className="text-sm font-semibold text-orange-300 tracking-wide">
-        ⏳ Mai sunt până la Marea Deschidere:
+      <p className="text-sm font-semibold text-sky-200 tracking-wide">
+        ❄️ Sărbători fericite din partea echipei Elementar!
       </p>
+      <p className="mt-1 text-xs text-gray-400">Mai sunt până la Anul Nou 2027:</p>
       <div className="mt-3 grid grid-cols-4 gap-2" aria-live="polite">
         <CountdownUnit value={left?.d} label="zile" />
         <CountdownUnit value={left?.h} label="ore" />
@@ -452,8 +450,8 @@ function OpeningCountdown() {
 
 function CountdownUnit({ value, label }: { value: number | undefined; label: string }) {
   return (
-    <div className="rounded-xl border border-orange-400/30 bg-black/40 py-2">
-      <div className="text-2xl sm:text-3xl font-extrabold bg-gradient-to-b from-orange-300 to-purple-300 bg-clip-text text-transparent tabular-nums">
+    <div className="rounded-xl border border-sky-400/30 bg-black/40 py-2">
+      <div className="text-2xl sm:text-3xl font-extrabold bg-gradient-to-b from-sky-200 to-indigo-200 bg-clip-text text-transparent tabular-nums">
         {value === undefined ? "–" : String(value).padStart(2, "0")}
       </div>
       <div className="text-[10px] uppercase tracking-wider text-gray-400">{label}</div>
@@ -595,30 +593,29 @@ function PricingCard({
   )
 }
 
-/* ————— Decoruri Halloween, stil line-art (doar desktop, vezi sectiunea posterului) ————— */
+/* ————— Decoruri de iarna, stil line-art (doar desktop, vezi sectiunea bannerului) ————— */
 
-function HalloweenBat({ className, style }: { className?: string; style?: React.CSSProperties }) {
+function WinterSnowflake({ className, style }: { className?: string; style?: React.CSSProperties }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" className={className} style={style} aria-hidden="true">
-      <path d="M12 7c-1-2-3-3.3-5.2-3-1 1.7 0 3.4 1 4.6C5 8 2.5 9 1 10.8c1.8 0 3.6.4 5.1 1.3-1.5.6-2.8 1.6-3.7 2.9 1.8-.3 3.6-.9 5.1-1.9-.1 1.5.2 3 .8 4.4.7-1.2 1.2-2.6 1.4-4 .6 1.3 1 2.7 1.3 4.1.5-1.4.7-2.9.6-4.4 1.5 1 3.3 1.6 5.1 1.9-1-1.3-2.3-2.3-3.8-2.9 1.6-.9 3.4-1.3 5.2-1.3-1.5-1.8-3.9-2.8-6.3-2.4 1.2-1.1 2.2-2.9 1.2-4.6C15 3.6 13 4.9 12 7Z" />
-      <circle cx="12" cy="8.5" r="0.6" fill="currentColor" stroke="none" />
+      <path d="M12 1v22M3.3 6.5l17.4 11M3.3 17.5l17.4-11" />
+      <path d="M12 1l-2 2.2M12 1l2 2.2M12 23l-2-2.2M12 23l2-2.2" />
+      <path d="M3.3 6.5l2.9.4M3.3 6.5l1-2.7M20.7 17.5l-2.9-.4M20.7 17.5l-1 2.7" />
+      <path d="M20.7 6.5l-2.9.4M20.7 6.5l-1-2.7M3.3 17.5l2.9-.4M3.3 17.5l1 2.7" />
     </svg>
   )
 }
 
-function HalloweenPumpkin({ className, style }: { className?: string; style?: React.CSSProperties }) {
+function WinterPineTree({ className, style }: { className?: string; style?: React.CSSProperties }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" className={className} style={style} aria-hidden="true">
-      <path d="M11 2v2.2" />
-      <path d="M9.5 4.6c1.6-.8 3.4-.8 5 0" />
-      <ellipse cx="12" cy="12.5" rx="7" ry="8.5" />
-      <path d="M9 5.5c-2.4 1.7-3.6 4.4-3.6 7 0 1.5.3 3 .9 4.3M15 5.5c2.4 1.7 3.6 4.4 3.6 7 0 1.5-.3 3-.9 4.3" />
-      <path d="M9.8 9.5c.5 1.3.5 2.9 0 4.2M14.2 9.5c-.5 1.3-.5 2.9 0 4.2" />
+      <path d="M12 2 7 9h2.2L6 14h2.6L5 19.5h14L15.4 14H18l-3.2-5H17L12 2Z" />
+      <path d="M11 19.5v2.5h2v-2.5" />
     </svg>
   )
 }
 
-function HalloweenMoon({ className, style }: { className?: string; style?: React.CSSProperties }) {
+function WinterMoon({ className, style }: { className?: string; style?: React.CSSProperties }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" className={className} style={style} aria-hidden="true">
       <path d="M20.7 14.6A9 9 0 1 1 9.4 3.3a7 7 0 0 0 11.3 11.3Z" />
@@ -626,7 +623,7 @@ function HalloweenMoon({ className, style }: { className?: string; style?: React
   )
 }
 
-function HalloweenStar({ className, style }: { className?: string; style?: React.CSSProperties }) {
+function WinterStar({ className, style }: { className?: string; style?: React.CSSProperties }) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" className={className} style={style} aria-hidden="true">
       <path d="M12 2l1.8 6.3L20 10l-6.2 1.7L12 18l-1.8-6.3L4 10l6.2-1.7L12 2Z" />
@@ -634,31 +631,18 @@ function HalloweenStar({ className, style }: { className?: string; style?: React
   )
 }
 
-function HalloweenGhost({ className, style }: { className?: string; style?: React.CSSProperties }) {
+function WinterSnowman({ className, style }: { className?: string; style?: React.CSSProperties }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" className={className} style={style} aria-hidden="true">
-      <path d="M5 20V11a7 7 0 0 1 14 0v9l-2.3-1.8L14.7 20l-2.3-1.8L10.1 20l-2.4-1.8L5 20Z" />
-      <circle cx="9.5" cy="11" r="0.7" fill="currentColor" stroke="none" />
-      <circle cx="14.5" cy="11" r="0.7" fill="currentColor" stroke="none" />
-    </svg>
-  )
-}
-
-function HalloweenSpider({ className, style }: { className?: string; style?: React.CSSProperties }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" className={className} style={style} aria-hidden="true">
-      <ellipse cx="12" cy="13" rx="2.6" ry="3.2" />
-      <circle cx="12" cy="8.3" r="1.6" />
-      <path d="M9 11.5 3.5 9M9 13.5l-6 .5M9.8 16l-5 3M15 11.5l5.5-2.5M15 13.5l6 .5M14.2 16l5 3" />
-    </svg>
-  )
-}
-
-function HalloweenSpiderweb({ className, style }: { className?: string; style?: React.CSSProperties }) {
-  return (
-    <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="1" className={className} style={style} aria-hidden="true">
-      <path d="M0 0 100 0M0 0 65 25M0 0 40 55M0 0 25 90M0 0 0 100" />
-      <path d="M48 2a65 65 0 0 0-46 46M68 4a85 85 0 0 0-64 64M86 8a97 97 0 0 0-78 78" />
+      <circle cx="12" cy="16.5" r="5" />
+      <circle cx="12" cy="8.5" r="3.3" />
+      <path d="M8.9 8.3h-2M17.1 8.3h-2" />
+      <circle cx="11" cy="7.9" r="0.4" fill="currentColor" stroke="none" />
+      <circle cx="13" cy="7.9" r="0.4" fill="currentColor" stroke="none" />
+      <path d="M12 9.2 10.4 10" />
+      <circle cx="11.3" cy="15" r="0.4" fill="currentColor" stroke="none" />
+      <circle cx="12.7" cy="15" r="0.4" fill="currentColor" stroke="none" />
+      <circle cx="12" cy="17.2" r="0.4" fill="currentColor" stroke="none" />
     </svg>
   )
 }
